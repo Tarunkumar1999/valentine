@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Princy 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{ --pink:#ff2e75; --soft:#ffd1dc; }
+
+    html, body {
+      margin:0; padding:0; height:100%;
+      font-family:'Segoe UI',sans-serif;
+      background: radial-gradient(circle at 30% 20%, #fff 0%, var(--soft) 40%, #fff 90%);
+      overflow:hidden;
+      display:flex; justify-content:center; align-items:center;
+      text-align:center;
+    }
+
+    h1 { color:var(--pink); font-size:34px; min-height:80px; }
+
+    .btnRow { position:relative; height:140px; }
+
+    button {
+      padding:14px 30px;
+      font-size:20px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 12px 25px rgba(0,0,0,0.2);
+      position:absolute;
+    }
+
+    #yesBtn {
+      background:var(--pink);
+      color:white;
+      left:50%;
+      transform:translateX(-50%) scale(1);
+    }
+
+    #noBtn {
+      background:white;
+      color:var(--pink);
+      left:65%;
+      top:70px;
+    }
+
+    .heart {
+      position:absolute;
+      color:var(--pink);
+      font-size:20px;
+      animation:float 6s linear infinite;
+      z-index:0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(110vh); opacity:1; }
+      100% { transform: translateY(-15vh); opacity:0; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div>
+  <h1 id="typing"></h1>
+  <div class="btnRow">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😜</button>
+  </div>
+</div>
+
+<script>
+
+// Typing effect
+var text="Princy 💕 Will you be my Valentine? 😍 - Tarun";
+var i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML+=text.charAt(i);
+    i++; setTimeout(typeWriter,55);
+  }
+}
+typeWriter();
+
+// Floating hearts
+setInterval(function(){
+  var heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);
+
+var noBtn=document.getElementById("noBtn");
+var yesBtn=document.getElementById("yesBtn");
+
+let step=0;
+let messages=[
+  "Are you sure? 😳",
+  "Really sure? 😢",
+  "Think again 🙈",
+  "Last chance 😤",
+  "No means YES actually 😂"
+];
+
+noBtn.addEventListener("click",function(){
+
+  if(step < messages.length){
+      noBtn.innerHTML=messages[step];
+  }
+
+  step++;
+
+  // Grow YES
+  let scale=1+step*0.35;
+  yesBtn.style.transform="translateX(-50%) scale("+scale+")";
+
+  // Shrink NO
+  let shrink=1-step*0.18;
+  if(shrink>0.15){
+      noBtn.style.transform="scale("+shrink+")";
+  }
+
+  // Move randomly
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+
+  if(step>=5){
+      noBtn.style.width="18px";
+      noBtn.style.height="18px";
+      noBtn.style.borderRadius="50%";
+      noBtn.innerHTML="";
+      noBtn.style.transform="scale(0.2)";
+  }
+
+});
+
+// Dramatic YES with Beat Drop
+yesBtn.addEventListener("click",function(){
+
+  // Create beat drop sound using Web Audio API
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+
+  oscillator.type = "sawtooth";
+  oscillator.frequency.setValueAtTime(200, audioCtx.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.8);
+
+  gainNode.gain.setValueAtTime(1, audioCtx.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+  oscillator.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
+  oscillator.start();
+  oscillator.stop(audioCtx.currentTime + 0.8);
+
+  // Confetti explosion
+  for(let i=0;i<600;i++){
+    let conf=document.createElement("div");
+    conf.style.position="absolute";
+    conf.style.width="8px";
+    conf.style.height="8px";
+    conf.style.background="#ff2e75";
+    conf.style.left=Math.random()*window.innerWidth+"px";
+    conf.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(conf);
+  }
+
+  setTimeout(function(){
+    window.location.href="https://wa.me/16479753529?text=Yes,%20Baby.%20I%20will%20be%20💖";
+  },1200);
+
+});
+
+</script>
+</body>
+</html>
